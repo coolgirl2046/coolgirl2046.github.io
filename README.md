@@ -32,6 +32,7 @@ GitHub Pages (배포)
 ## 폴더 구조
 ```
 portfolio/
+├── README.md       # 프로젝트 설명서
 ├── index.html      # 메인 페이지
 ├── css/style.css   # 스타일시트
 ├── js/main.js      # 인터랙션, 폼 검사, API 연동
