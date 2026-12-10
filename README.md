@@ -1,0 +1,81 @@
+# From Music to AI | Min Kyung Cho Portfolio
+> 경험을 기술로, 아이디어를 현실로
+클래식 피아노 전공자이자 음악교육 기획자인 조민경의 퍼스널브랜딩 포트폴리오입니다.
+외부 라이브러리 없이 **순수 HTML, CSS, JavaScript**만으로 만든 반응형 웹사이트이며,
+GitHub API로 저장소 목록을 불러와 Projects 섹션에 동적으로 보여줍니다.
+## 배포 URL
+https://coolgirl2046.github.io
+## 스크린샷
+| 데스크톱 (라이트) | 데스크톱 (다크) |
+| --- | --- |
+| ![데스크톱 라이트 모드 화면](screenshots/desktop.png) | ![데스크톱 다크 모드 화면](screenshots/desktop-dark.png) |
+| 모바일 (라이트) | 모바일 (다크) |
+| --- | --- |
+| ![모바일 라이트 모드 화면](screenshots/mobile.png) | ![모바일 다크 모드 화면](screenshots/mobile-dark.png) |
+| Projects (데스크톱) | Projects (모바일) |
+| --- | --- |
+| ![데스크톱 프로젝트 카드와 언어 필터](screenshots/projects-desktop.png) | ![모바일 프로젝트 카드와 언어 필터](screenshots/projects-mobile.png) |
+| 언어 필터 적용 (Python) |
+| --- |
+| ![Python 필터를 선택한 프로젝트 목록](screenshots/projects-python.png) |
+## 사용 기술
+- 
+HTML5 (시맨틱 마크업)
+- 
+CSS3 (CSS 변수, Flexbox, Grid, 미디어 쿼리)
+- 
+JavaScript (ES6+, DOM 조작, fetch, async/await, Intersection Observer, localStorage)
+- 
+GitHub REST API
+- 
+GitHub Pages (배포)
+## 폴더 구조
+```
+portfolio/
+├── index.html      # 메인 페이지
+├── css/style.css   # 스타일시트
+├── js/main.js      # 인터랙션, 폼 검사, API 연동
+├── images/         # 프로필 이미지
+└── screenshots/    # README용 스크린샷
+```
+## 주요 기능
+- 
+**반응형 레이아웃**: 모바일 퍼스트, 브레이크포인트 768px(태블릿), 1024px(데스크톱)
+- 
+**햄버거 메뉴**: 768px 미만에서 메뉴를 숨기고 햄버거 버튼으로 열고 닫기
+- 
+**부드러운 스크롤**: 메뉴 클릭 시 해당 섹션으로 부드럽게 이동
+- 
+**네비게이션 스타일 변경**: 스크롤 60px 이상에서 헤더 배경색, 그림자 표시
+- 
+**맨 위로 버튼**: 스크롤 300px 이상에서 표시, 클릭 시 맨 위로 이동
+- 
+**스크롤 애니메이션**: Intersection Observer, threshold 0.2 (요소가 20% 보이면 나타남)
+- 
+**다크 모드**: 토글 버튼으로 전환, localStorage에 저장되어 새로고침 후에도 유지
+- 
+**문의 폼 유효성 검사**: 필수값, 이메일 형식 검사, 입력칸 아래 에러 메시지, 제출 시 성공 메시지 (실제 전송 없음)
+- 
+**GitHub API 연동**: 로딩(스피너), 성공(카드), 에러(메시지 + 다시 시도 버튼, 403 레이트 리밋 안내), 빈 상태 처리
+- 
+**보너스: 언어별 프로젝트 필터링**: `array.filter()`로 선택한 언어의 저장소만 표시
+## 기준값
+| 항목 | 값 |
+| --- | --- |
+| 네비게이션 배경 변경 | 스크롤 60px 이상 |
+| 맨 위로 버튼 표시 | 스크롤 300px 이상 |
+| Intersection Observer threshold | 0.2 |
+## 상태 → 렌더링 흐름
+1. 
+**다크 모드**: 토글 클릭 → `currentTheme` 변경 + localStorage 저장 → `data-theme` 속성 변경 → CSS 변수로 전체 색상 변경
+2. 
+**GitHub API**: 요청 시작 → `status`가 loading → success / empty / error로 변경 → `renderProjects()`가 상태에 맞는 화면 렌더링
+3. 
+**폼 검사**: 입력 / 제출 → `validateField()`로 유효성 판단 → 에러 메시지 표시 또는 숨김
+4. 
+**필터**: 언어 버튼 클릭 → `selectedLanguage` 변경 → `filter`로 목록 계산 → 카드 다시 렌더링
+## 참고
+- 
+GitHub API는 인증 없이 시간당 60회까지 호출할 수 있습니다. 한도를 넘으면(403) 에러 화면과 안내 문구가 표시됩니다.
+- 
+포크한 저장소와 일부 저장소는 포트폴리오 목록에서 제외했습니다.
