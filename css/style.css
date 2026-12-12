@@ -804,7 +804,9 @@ transform: translateY(0);
 .nav__menu {
     
 display: flex;
+    
 margin-left: auto;
+    
 position: static;
     
 flex-direction: row;
@@ -877,4 +879,319 @@ grid-template-columns: repeat(3, 1fr);   /* 3열 */
 font-size: 4.5rem;
   
 }
+}
+/* =========================================================
+   15. 
+디자인 테마: Score Sheet (악보 노트) v3 - 아이보리, 골드, 블랙
+   - 
+파일 맨 아래에 있어서 위쪽 규칙을 덮어씀 (CSS 캐스케이드)
+   - 
+기능(클래스 이름, JS 연결)은 그대로, 보이는 모습만 바뀜
+   
+========================================================= */
+/* ---------- 색, 폰트 변수 (라이트: 아이보리 악보 + 블랙 잉크 + 골드) ---------- */
+:root {
+  
+--color-bg: #f8f3e6;          /* 아이보리 악보 종이 */
+  
+--color-surface: #fffcf3;     /* 카드: 더 밝은 아이보리 */
+  
+--color-text: #141210;        /* 블랙 잉크 */
+  
+--color-text-sub: #5a5247;
+  
+--color-primary: #9a7420;     /* 골드 (아이보리 위에서도 읽히도록 깊은 금색) */
+  
+--color-primary-hover: #7d5e17;
+  
+--color-border: #ddd2bb;
+  
+--color-header-scrolled: rgba(248, 243, 230, 0.95);
+  
+--staff-line: rgba(20, 18, 16, 0.12);   /* 오선 색 */
+  
+--shadow: 2px 3px 0 rgba(20, 18, 16, 0.12);       /* 종이를 겹쳐 놓은 그림자 */
+  
+--shadow-hover: 4px 6px 0 rgba(20, 18, 16, 0.18);
+  
+--font-base: "Noto Sans KR", system-ui, sans-serif;
+  
+--font-heading: "Playfair Display", "Noto Serif KR", serif;
+  
+--font-music: "Noto Music", serif;      /* 높은음자리표 같은 음악 기호용 */
+  
+--radius: 3px;
+  
+/* 오선 한 묶음(선 5개) + 빈 공간 = 120px 마다 반복 */
+  
+--staff-paper: repeating-linear-gradient(
+    
+to bottom,
+    
+var(--staff-line) 0 1px, transparent 1px 12px,
+    
+var(--staff-line) 12px 13px, transparent 13px 24px,
+    
+var(--staff-line) 24px 25px, transparent 25px 36px,
+    
+var(--staff-line) 36px 37px, transparent 37px 48px,
+    
+var(--staff-line) 48px 49px, transparent 49px 120px
+  
+);
+}
+/* ---------- 다크: 블랙 무대 + 아이보리 글씨 + 골드 ---------- */
+[data-theme="dark"] {
+  
+--color-bg: #0f0e0c;          /* 블랙 */
+  
+--color-surface: #1a1814;
+  
+--color-text: #f3ecd9;        /* 아이보리 */
+  
+--color-text-sub: #bdb29a;
+  
+--color-primary: #d4af5a;     /* 밝은 골드 */
+  
+--color-primary-hover: #e6c677;
+  
+--color-border: #3a3428;
+  
+--color-header-scrolled: rgba(15, 14, 12, 0.95);
+  
+--staff-line: rgba(243, 236, 217, 0.09);
+  
+--shadow: 2px 3px 0 rgba(0, 0, 0, 0.6);
+  
+--shadow-hover: 4px 6px 0 rgba(0, 0, 0, 0.8);
+}
+/* 다크 모드에서 밝은 골드 바탕 위 글씨는 흰색 대신 블랙 (가독성) */
+[data-theme="dark"] .btn--primary,
+[data-theme="dark"] .btn--outline:hover,
+[data-theme="dark"] .filter-btn:hover,
+[data-theme="dark"] .filter-btn.active,
+[data-theme="dark"] .scroll-top {
+  
+color: #0f0e0c;
+}
+/* ---------- 페이지 전체를 오선지로 ---------- */
+body {
+  
+background-image: var(--staff-paper);
+  
+background-attachment: fixed;   /* 스크롤해도 오선지는 제자리 */
+}
+h1,
+h2,
+h3,
+.nav__logo {
+  
+font-family: var(--font-heading);
+}
+.nav__logo {
+  
+font-style: italic;
+}
+/* ---------- Hero: 악보 첫 페이지처럼 ----------
+   
+악보 첫 장 = 가운데 큰 곡 제목, 아래 부제, 오른쪽에 작곡가 이름 */
+.hero {
+  
+position: relative;
+  
+max-width: 900px;
+  
+margin: 0 auto;
+}
+.hero__title {
+  
+order: 1;
+  
+font-weight: 700;
+  
+font-style: italic;
+}
+.hero__slogan {
+  
+order: 2;
+  
+font-family: "Noto Serif KR", serif;
+  
+color: var(--color-text-sub);
+}
+.hero__greeting {
+  
+order: 3;
+  
+align-self: flex-end;            /* 작곡가 이름처럼 오른쪽 */
+  
+font-family: var(--font-heading);
+  
+font-style: italic;
+  
+color: var(--color-text);
+  
+border-top: 1px solid var(--color-text);
+  
+padding-top: 0.3rem;
+}
+.hero__buttons {
+  
+order: 4;
+  
+margin-top: var(--space-lg);
+}
+/* 큰 높은음자리표 장식 */
+.hero::before {
+  
+content: "\1D11E";               /* 𝄞 높은음자리표 */
+  
+font-family: var(--font-music);
+  
+font-size: 12rem;
+  
+line-height: 1;
+  
+color: var(--color-text);
+  
+opacity: 0.08;
+  
+position: absolute;
+  
+left: 0;
+  
+top: 50%;
+  
+transform: translateY(-50%);
+  
+pointer-events: none;            /* 장식이 클릭을 막지 않게 */
+}
+/* ---------- 섹션 제목: 높은음자리표 + 곡 번호 ---------- */
+main {
+  
+counter-reset: piece;
+}
+.section__title {
+  
+color: var(--color-text);
+  
+font-size: 2.2rem;
+  
+border-bottom: 1px solid var(--color-text);
+  
+padding-bottom: 0.3rem;
+}
+.section__title::before {
+  
+counter-increment: piece;
+  
+content: "\1D11E  No. " counter(piece);
+  
+display: block;
+  
+font-family: var(--font-music), var(--font-heading);
+  
+font-size: 0.95rem;
+  
+font-style: italic;
+  
+font-weight: 500;
+  
+letter-spacing: 0.08em;
+  
+color: var(--color-primary);
+}
+/* ---------- 버튼: 잉크 스탬프 느낌 ---------- */
+.btn {
+  
+border-radius: var(--radius);
+  
+letter-spacing: 0.03em;
+  
+box-shadow: var(--shadow);
+}
+/* ---------- 카드: 한 마디(measure)처럼 ----------
+   
+왼쪽 겹세로줄 + 오른쪽 세로줄 + 위쪽에 오선 */
+.skill-card,
+.project-card,
+.contact__form {
+  
+border: 1px solid var(--color-border);
+  
+border-left: 4px double var(--color-text);
+  
+border-right: 1px solid var(--color-text);
+  
+border-radius: 0;
+  
+background-image: repeating-linear-gradient(
+    
+to bottom,
+    
+var(--staff-line) 0 1px, transparent 1px 7px
+  
+);
+  
+background-size: 100% 29px;      /* 카드 맨 위에 작은 오선 */
+  
+background-repeat: no-repeat;
+  
+padding-top: 2.4rem;
+}
+.badge {
+  
+background-color: transparent;
+  
+color: var(--color-primary);
+  
+border: 1px solid var(--color-primary);
+  
+border-radius: var(--radius);
+}
+.filter-btn {
+  
+border-radius: var(--radius);
+}
+/* ---------- 프로필 사진: 원형 → 악보에 끼운 세로 사진 ---------- */
+.about__image {
+  
+width: 220px;
+  
+height: 280px;
+  
+border-radius: 0;
+  
+border: 1px solid var(--color-text);
+  
+padding: 8px;
+  
+background-color: var(--color-surface);
+  
+box-shadow: var(--shadow);
+}
+/* ---------- Footer: 마침줄 (곡이 끝나는 굵은 겹세로줄) ---------- */
+.footer {
+  
+border-top: 5px double var(--color-text);
+  
+font-family: var(--font-heading);
+  
+font-style: italic;
+}
+.footer::before {
+  
+content: "Fine";                 /* 악보에서 '끝'을 뜻하는 표시 */
+  
+font-weight: 700;
+  
+color: var(--color-primary);
+}
+.scroll-top {
+  
+border-radius: var(--radius);
+}
+.spinner {
+  
+border-radius: 50%;
 }
