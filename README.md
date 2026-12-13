@@ -1,11 +1,8 @@
 # From Music to AI | Min Kyung Cho Portfolio
-
 > 선율에서 음악으로, 이제 AI로
-
 클래식 피아노를 전공하고 17년간 음악교육 현장에서 일한 뒤, 콘텐츠·브랜딩을 거쳐 지금은 AI를 배우고 있는 조민경의 포트폴리오입니다.
 외부 라이브러리 없이 **순수 HTML, CSS, JavaScript**만으로 만든 반응형 웹사이트이며,
 GitHub API로 저장소 목록을 불러와 Projects 섹션에 동적으로 보여줍니다.
-
 ## 배포 URL
 https://coolgirl2046.github.io
 ## 스크린샷
@@ -60,7 +57,7 @@ portfolio/
 - 
 **문의 폼 유효성 검사**: 필수값, 이메일 형식 검사, 입력칸 아래 에러 메시지, 제출 시 성공 메시지 (실제 전송 없음)
 - 
-**GitHub API 연동**: 로딩(스피너), 성공(카드), 에러(메시지 + 다시 시도 버튼, 403 레이트 리밋 안내), 빈 상태 처리
+**GitHub API 연동**: 로딩(스피너), 성공(카드), 에러(메시지 + 다시 시도 버튼, 403/429 요청 한도 안내), 빈 상태 처리
 - 
 **보너스: 언어별 프로젝트 필터링**: `array.filter()`로 선택한 언어의 저장소만 표시
 ## 기준값
@@ -71,15 +68,15 @@ portfolio/
 | Intersection Observer threshold | 0.2 |
 ## 상태 → 렌더링 흐름
 1. 
-**다크 모드**: 토글 클릭 → `currentTheme` 변경 + localStorage 저장 → `data-theme` 속성 변경 → CSS 변수로 전체 색상 변경
+**다크 모드**: 토글 클릭 → `theme` 변경 + localStorage 저장 → `applyTheme()`가 `data-theme` 속성 변경 → CSS 변수로 전체 색상 변경
 2. 
-**GitHub API**: 요청 시작 → `status`가 loading → success / empty / error로 변경 → `renderProjects()`가 상태에 맞는 화면 렌더링
+**GitHub API**: 요청 시작 → `state.status`가 loading → success / empty / error로 변경 → `render()`가 상태에 맞는 화면 렌더링
 3. 
-**폼 검사**: 입력 / 제출 → `validateField()`로 유효성 판단 → 에러 메시지 표시 또는 숨김
+**폼 검사**: 입력 / 제출 → `check()`가 유효성 판단 → 에러 메시지 표시 또는 숨김
 4. 
-**필터**: 언어 버튼 클릭 → `selectedLanguage` 변경 → `filter`로 목록 계산 → 카드 다시 렌더링
+**필터**: 언어 버튼 클릭 → `state.language` 변경 → `render()`가 `filter`로 목록 계산 → 카드 다시 렌더링
 ## 참고
 - 
-GitHub API는 인증 없이 시간당 60회까지 호출할 수 있습니다. 한도를 넘으면(403) 에러 화면과 안내 문구가 표시됩니다.
+GitHub API는 인증 없이 시간당 60회까지 호출할 수 있습니다. 한도를 넘으면(403 또는 429) 에러 화면과 안내 문구가 표시됩니다.
 - 
 포크한 저장소와 일부 저장소는 포트폴리오 목록에서 제외했습니다.
