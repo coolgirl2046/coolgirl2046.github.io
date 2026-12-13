@@ -22,13 +22,14 @@ document.querySelectorAll('a[href^="#"]').forEach((link) =>
       document.querySelector(link.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
       menu.classList.remove("active");
       burger.classList.remove("active");
+      burger.setAttribute("aria-expanded", false);
    })
 );
 /* ---------- 3 + 4. 스크롤: 헤더 배경, 맨 위로 버튼 ---------- */
 const onScroll = () => {
-   const { scrollY } = window;                        // 구조분해 할당
-   header.classList.toggle("scrolled", scrollY > HEADER_Y);
-   topBtn.classList.toggle("show", scrollY > TOP_Y);
+   const { scrollY } = window; // 구조분해 할당
+   header.classList.toggle("scrolled", scrollY >= HEADER_Y);
+   topBtn.classList.toggle("show", scrollY >= TOP_Y);
 };
 window.addEventListener("scroll", onScroll);
 onScroll();
@@ -78,7 +79,7 @@ fields.forEach((field) =>
 form.addEventListener("submit", (event) => {
    event.preventDefault();
    const isValid = [...fields].map(check).every(Boolean);   // 전부 검사한 뒤, 모두 통과했는지
-   success.textContent = isValid ? `${document.querySelector("#name").value.trim()}님, 메시지가 전송되었습니다!` : "";
+   success.textContent = isValid ? `${document.querySelector("#name").value.trim()}님, 입력이 확인되었습니다! (연습용 폼이라 실제로 전송되지는 않습니다)` : "";
    if (isValid) form.reset();
 });
 /* ---------- 8. GitHub API + 언어 필터 ---------- */
@@ -111,7 +112,7 @@ const render = () => {
    grid.innerHTML = status === "success" ? visible.map(card).join("") : "";
    statusBox.innerHTML = {
       loading: `<div class="spinner"></div><p>프로젝트를 불러오는 중...</p>`,
-      error: `<p>프로젝트를 불러올 수 없습니다.</p><p>${error}</p><button type="button" class="btn btn--primary retry-btn">다시 시도</button>`,
+      error: `<p>프로젝트를 불러올 수 없습니다.</p><p>${escape(error)}</p><button type="button" class="btn btn--primary retry-btn">다시 시도</button>`,
       empty: "<p>표시할 프로젝트가 없습니다.</p>",
       success: "",
    }[status];
@@ -130,7 +131,7 @@ const loadProjects = async () => {
    render();
    try {
       const response = await fetch(API_URL);
-      if (response.status === 403 || response.status === 429) throw new Error("요청 한도(시간당 60회)를 초과했습니다. 잠시 후 다시 시도해주세요.");
+      if (response.status === 403 || response.status === 429) throw new Error("GitHub가 요청을 제한했습니다. 시간당 60회 한도를 넘었을 수 있으니 잠시 후 다시 시도해주세요.");
       if (!response.ok) throw new Error(`서버 응답 오류 (상태 코드 ${response.status})`);
       const data = await response.json();
       state.repos = data.filter((repo) => !repo.fork && !HIDDEN.includes(repo.name));
