@@ -38,6 +38,7 @@ topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smoo
 let theme = localStorage.getItem("theme") || "light";
 const applyTheme = () => {
    document.documentElement.dataset.theme = theme;    // html에 data-theme="..." 붙이기
+   themeBtn.classList.toggle("active", theme === "dark"); // 버튼에 다크 상태 클래스
    themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
 };
 themeBtn.addEventListener("click", () => {
